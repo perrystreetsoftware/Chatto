@@ -322,15 +322,7 @@ open class BaseChatViewController: UIViewController,
         if #available(iOS 26, *) {
             notificationCenter.removeObserver(self.keyboardTracker!)
             inputContainerBottomConstraint.isActive = false
-            inputBarContainer.translatesAutoresizingMaskIntoConstraints = false
-
-            NSLayoutConstraint.activate([
-                inputBarContainer.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-                inputBarContainer.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-                inputBarContainer.bottomAnchor.constraint(
-                    equalTo: view.keyboardLayoutGuide.topAnchor
-                )
-            ])
+            inputBarContainer.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor).isActive = true
             view.keyboardLayoutGuide.followsUndockedKeyboard = true
         }
     }
